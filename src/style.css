@@ -426,6 +426,19 @@ p.print-note {
   padding-top: 12px;
   border-top: 1px solid var(--body-border-color);
   color: var(--body-secondary-color);
+  font-size: 15px;
+}
+
+.l-cv .contact a {
+  white-space: nowrap;
+}
+
+.l-cv .contact .line {
+  display: block;
+}
+
+.l-cv .contact .line + .line {
+  margin-top: 2px;
 }
 
 .l-cv h2 {
@@ -444,7 +457,28 @@ p.print-note {
 
 @media print {
   .l-cv h2 {
+    display: table;
     margin: 50px 0 20px;
+    break-after: avoid;
+  }
+
+  .l-cv .c-experience,
+  .l-cv .c-experience p,
+  .l-cv .c-experience li {
+    break-inside: avoid;
+  }
+
+  .l-cv .c-experience:has(.accomplishments) {
+    break-inside: auto;
+  }
+
+  .l-cv .c-experience p.position:has(+ p.platforms),
+  .l-cv .c-experience .accomplishments h4 {
+    break-after: avoid;
+  }
+
+  .l-cv .c-experience span + p {
+    break-before: avoid;
   }
 }
 

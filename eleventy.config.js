@@ -1,14 +1,20 @@
 const htmlmin = require("html-minifier");
 const format = require("date-fns/format");
-const formatDistance = require("date-fns/formatDistance");
 
 const experienceData = require("./data/experience.json");
 const projectsData = require("./data/projects.json");
 const educationData = require("./data/education.json");
 
-const formatExperience = (experience) => {
-  let duration;
+const formatDateRange = (startDate, endDate) => {
+  if (!startDate) {
+    return null;
+  }
 
+  const end = endDate ? format(new Date(endDate), "MMM yyyy") : "Present";
+  return `${format(new Date(startDate), "MMM yyyy")} – ${end}`;
+};
+
+const formatExperience = (experience) => {
   const startDate = experience.positions.length > 0 ? experience.positions[0].start_date : null;
 
   const endDate =
@@ -16,21 +22,18 @@ const formatExperience = (experience) => {
       ? experience.positions[experience.positions.length - 1].end_date
       : null;
 
-  if (startDate && endDate) {
-    duration = formatDistance(new Date(endDate), new Date(startDate));
-    duration = `${duration} (from ${format(new Date(startDate), "MMM yyyy")})`;
-  } else if (startDate) {
-    duration = `since ${format(new Date(startDate), "MMM yyyy")}`;
-  }
-
-  const positions = [...experience.positions].reverse().map((position) => ({
-    ...position,
-    formatted_start_date: format(new Date(position.start_date), "yyyy-MM"),
-    formatted_end_date: position.end_date ? format(new Date(position.end_date), "yyyy-MM") : null,
-    other_platforms_count: position.platforms_count
-      ? position.platforms_count - (position.platforms || []).length
-      : 0,
-  }));
+  const positions = experience.positions
+    .map((position, index) => ({
+      ...position,
+      date_range: formatDateRange(
+        position.start_date,
+        position.end_date || experience.positions[index + 1]?.start_date,
+      ),
+      other_platforms_count: position.platforms_count
+        ? position.platforms_count - (position.platforms || []).length
+        : 0,
+    }))
+    .reverse();
 
   const platformsCount = positions.reduce(
     (total, position) => total + (position.platforms_count || 0),
@@ -45,7 +48,7 @@ const formatExperience = (experience) => {
     ...experience,
     long_intro: longIntro,
     positions,
-    duration,
+    date_range: formatDateRange(startDate, endDate),
     start_date: startDate,
     end_date: endDate,
   };
@@ -65,18 +68,12 @@ module.exports = (eleventyConfig) => {
 
   eleventyConfig.addCollection("projects", () => [...projectsData.data].reverse().slice(0, 4));
 
-  eleventyConfig.addCollection("education", () => educationData.data.map((education) => {
-      let duration;
-
-      if (education.start_date && education.end_date) {
-        duration = formatDistance(new Date(education.end_date), new Date(education.start_date));
-        duration = `${duration} (from ${format(new Date(education.start_date), "MMM yyyy")})`;
-      } else if (education.start_date) {
-        duration = `since ${format(new Date(education.start_date), "MMM yyyy")}`;
-      }
-
-      return { ...education, duration };
-    }));
+  eleventyConfig.addCollection("education", () =>
+    educationData.data.map((education) => ({
+      ...education,
+      date_range: formatDateRange(education.start_date, education.end_date),
+    })),
+  );
 
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/static");

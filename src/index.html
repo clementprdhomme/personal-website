@@ -57,13 +57,10 @@ layout: base.html
             <h3>
               <a class="-primary" href="{{experience.url}}" rel="noopener">{{experience.company}}</a>
             </h3>
-            <span>{{experience.duration}}</span>
+            <span>{{experience.date_range}}</span>
             <p>{{experience.intro}}</p>
             {%- for position in experience.positions -%}
-              <p class="position">
-                <span>{{position.formatted_start_date}}</span>
-                {{position.title}}
-              </p>
+              <p class="position">{{position.title}} · <span>{{position.date_range}}</span></p>
             {%- endfor -%}
           </div>
         {% endif %}

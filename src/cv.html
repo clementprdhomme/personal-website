@@ -7,10 +7,18 @@ layout: cv.html
   <span>Stockholm, Sweden</span>
 
   <p class="contact">
-    <a href="https://clementprodhomme.fr" rel="noopener">clementprodhomme.fr</a> ·
-    <a href="mailto:contact@clementprodhomme.fr">contact@clementprodhomme.fr</a> ·
-    <a href="https://github.com/clementprdhomme" rel="noopener">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/clément-prod-homme-158a815b" rel="noopener">LinkedIn</a>
+    <span class="line">
+      Website: <a href="https://clementprodhomme.fr" rel="noopener">clementprodhomme.fr</a> ·
+      Email: <a href="mailto:contact@clementprodhomme.fr">contact@clementprodhomme.fr</a>
+    </span>
+    <span class="line">
+      GitHub:
+      <a href="https://github.com/clementprdhomme" rel="noopener">github.com/clementprdhomme</a> ·
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/clément-prod-homme-158a815b" rel="noopener"
+        >linkedin.com/in/clément-prod-homme-158a815b</a
+      >
+    </span>
   </p>
 
   <h2>About me</h2>
@@ -68,13 +76,13 @@ layout: cv.html
     <h3>
       <a class="-primary" href="{{experience.url}}" rel="noopener">{{experience.company}}</a>
     </h3>
-    <span>{{experience.duration}}</span>
+    <span
+      >{{experience.date_range}}{% if experience.location %} · {{experience.location}}{% endif
+      %}</span
+    >
     <p>{{experience.long_intro}}</p>
     {%- for position in experience.positions -%}
-    <p class="position">
-      <span>{{position.formatted_start_date}}</span>
-      {{position.title}}
-    </p>
+    <p class="position">{{position.title}} · <span>{{position.date_range}}</span></p>
     {% if position.platforms.size > 0 %}
     <p class="platforms">
       Launched {%- for platform in position.platforms %} {%- if forloop.first %} {% elsif
@@ -105,7 +113,7 @@ layout: cv.html
     </h3>
     <span
       >{% if education.compact and education.inline_intro %}{{education.inline_intro}} · {% endif
-      %}{{education.duration}} · {{education.location}}</span
+      %}{{education.date_range}} · {{education.location}}</span
     >
     {% unless education.compact %}
     <p>{{education.intro}}</p>
@@ -115,20 +123,24 @@ layout: cv.html
   </div>
   {%- endfor -%}
 
-  <h2>Languages & activities</h2>
-
-  <div class="c-experience">
-    <h3>Languages</h3>
-    <p>French (native) · English (C2) · Spanish (C2) · Swedish (B2/C1)</p>
-  </div>
+  <h2>Volunteering</h2>
 
   {%- for experience in collections.experience -%} {% if experience.side_activity == true %}
   <div class="c-experience">
     <h3>
       <a class="-primary" href="{{experience.url}}" rel="noopener">{{experience.company}}</a>
     </h3>
-    <span>{{experience.positions.first.title}} · {{experience.duration}}</span>
+    <span
+      >{{experience.positions.first.title}} · {{experience.date_range}}{% if experience.location %}
+      · {{experience.location}}{% endif %}</span
+    >
     <p>{{experience.intro}}</p>
   </div>
   {% endif %} {%- endfor -%}
+
+  <h2>Languages</h2>
+
+  <div class="c-experience">
+    <p>French (native) · English (C2) · Spanish (C2) · Swedish (B2/C1)</p>
+  </div>
 </div>
